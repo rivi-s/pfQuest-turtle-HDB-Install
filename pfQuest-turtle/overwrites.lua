@@ -1410,3 +1410,35 @@ do
     if quest then quest.pre = required end
   end
 end
+
+
+-- The Great Iqa'quluk requires the Moonfish before Tonlok accepts the turn-in.
+pfDB.quests.requireClientCompletion[41983] = true
+local moonfishQuests = pfDB.quests["data-turtle"]
+if moonfishQuests and moonfishQuests[41983] then
+  moonfishQuests[41983].obj = moonfishQuests[41983].obj or {}
+  moonfishQuests[41983].obj.I = { 42271 }
+end
+
+-- Raven players report Bonepickers also drop Vulture Gizzards.
+-- Use the documented 40% for Bonepicker until Raven's rate is confirmed.
+local gizzard = pfDB.items["data-turtle"] and pfDB.items["data-turtle"][8396]
+if gizzard and gizzard.U then gizzard.U[5983] = 40 end
+
+-- Quest and gathering corrections from the regular Turtle addon PR #1.
+if pfDB.items["data-turtle"] and pfDB.quests["data-turtle"] then
+  pfDB["items"]["data-turtle"][42212]["U"] = { [8523] = 60, [8524] = 60, [8525] = 60, [8530] = 60, [8543] = 60, [62337] = 60 }
+  pfDB["items"]["data-turtle"][42213]["O"] = { [2020311] = 100 }
+  pfDB["items"]["data-turtle"][60376] = { ["U"] = { [91716] = 100 } }
+  pfDB["items"]["data-turtle"][60377] = { ["U"] = { [91717] = 100 } }
+  pfDB["items"]["data-turtle"][60196] = { ["U"] = { [1191] = 100, [91987] = 100 } }
+  pfDB["items"]["data-turtle"][42072]["O"] = { [2020263] = 100 }
+  pfDB["items"]["data-turtle"][4470] = { ["O"] = { [2020267] = 100, [2020268] = 100, [2020269] = 100, [2020270] = 100, [2020271] = 100, [2020272] = 100, [2020273] = 100, [2020274] = 100, [2020275] = 100, [2020276] = 100, [2020277] = 100, [2020278] = 100, [2020279] = 100, [2020280] = 100, [2020281] = 100, [2020301] = 100 } }
+  pfDB["items"]["data-turtle"][42007] = { ["O"] = { [2020282] = 100, [2020283] = 100, [2020284] = 100, [2020285] = 100, [2020286] = 100, [2020287] = 100 } }
+  pfDB["items"]["data-turtle"][42008] = { ["O"] = { [2020288] = 100, [2020289] = 100, [2020290] = 100, [2020291] = 100, [2020292] = 100, [2020293] = 100, [2020294] = 100, [2020295] = 100, [2020296] = 100, [2020297] = 100, [2020309] = 100 } }
+  pfDB["items"]["data-turtle"][11291] = { ["O"] = { [2020299] = 100, [2020300] = 25 } }
+  pfDB["quests"]["data-turtle"][41942]["obj"] = { ["I"] = { 42212, 42213 } }
+  pfDB["quests"]["data-turtle"][40567]["obj"]["U"] = { 52017 }
+  pfDB["quests"]["data-turtle"][55100]["race"] = 0
+  pfDB["quests"]["data-turtle"][55101]["race"] = 0
+end
