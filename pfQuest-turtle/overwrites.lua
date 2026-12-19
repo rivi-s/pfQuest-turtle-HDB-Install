@@ -1442,3 +1442,49 @@ if pfDB.items["data-turtle"] and pfDB.quests["data-turtle"] then
   pfDB["quests"]["data-turtle"][55100]["race"] = 0
   pfDB["quests"]["data-turtle"][55101]["race"] = 0
 end
+
+-- RavenCraft quest, loot and spawn corrections from pfQuest-turtle PR #2.
+if pfDB.items["data-turtle"] and pfDB.quests["data-turtle"]
+  and pfDB.units["data-turtle"] and pfDB.objects["data-turtle"] then
+  pfDB["objects"]["data-turtle"][2010929]["coords"] = { { 72.1, 86.1, 3, 300 } }
+  pfDB["items"]["data-turtle"][42133]["U"] = { [62988] = 100 }
+  pfDB["items"]["data-turtle"][42137]["U"] = { [62810] = 60, [62811] = 60, [62812] = 60 }
+  pfDB["items"]["data-turtle"][42138]["U"] = { [62990] = 100 }
+  pfDB["items"]["data-turtle"][42221]["U"] = { [62810] = 65, [62811] = 65, [62812] = 65 }
+  pfDB["items"]["data-turtle"][42381]["U"] = { [63144] = 100, [63145] = 100, [63172] = 100, [63173] = 100 }
+  pfDB["items"]["data-turtle"][42336]["O"] = { [2020420] = 100 }
+  pfDB["units"]["data-turtle"][91808]["coords"] = { { 13, 75.6, 85, 300 } }
+  pfDB["units"]["data-turtle"][60906]["coords"] = { { 87.8, 28.5, 3, 300 } }
+  pfDB["quests"]["data-turtle"][934]["race"] = 0
+  pfDB["quests"]["data-turtle"][40801]["obj"]["U"] = { 61143, 61147 }
+  pfDB["quests"]["data-turtle"][40807]["obj"]["U"] = { 61143, 61147 }
+  pfDB["quests"]["data-turtle"][40799]["obj"]["U"] = { 4407, 6706, 4267, 3838 }
+  pfDB["quests"]["data-turtle"][40800]["obj"]["U"] = { 12676 }
+  pfDB["quests"]["data-turtle"][41694]["obj"]["U"] = { 62557, 62558, 62559 }
+  pfDB["quests"]["data-turtle"][41698]["obj"]["O"] = { 2020178, 2020179, 2020180 }
+  pfDB["quests"]["data-turtle"][40782]["obj"]["U"] = { 61172, 61169, 61170 }
+  pfDB["quests"]["data-turtle"][40783]["obj"]["U"] = { 61168, 61171, 61173 }
+  pfDB["quests"]["data-turtle"][50321]["obj"]["U"] = { 3391, 2496, 391, 2529 }
+  pfDB["quests"]["data-turtle"][41908]["start"] = { ["U"] = { 62851 } }
+  pfDB["quests"]["data-turtle"][41908]["end"] = { ["U"] = { 62851 } }
+  pfDB["quests"]["data-turtle"][41908]["obj"] = { ["I"] = { 42001 } }
+  pfDB["quests"]["data-turtle"][41909]["start"] = { ["U"] = { 62851 } }
+  pfDB["quests"]["data-turtle"][41909]["end"] = { ["U"] = { 62851 } }
+  pfDB["quests"]["data-turtle"][41909]["obj"] = { ["I"] = { 42015 } }
+  pfDB["quests"]["data-turtle"][41914]["start"] = { ["U"] = { 62920 } }
+  pfDB["quests"]["data-turtle"][41914]["end"] = { ["U"] = { 62986 } }
+  pfDB["quests"]["data-turtle"][41914]["obj"] = { ["I"] = { 42137, 42138 } }
+  pfDB["quests"]["data-turtle"][41915]["start"] = { ["U"] = { 62986 } }
+  pfDB["quests"]["data-turtle"][41915]["end"] = { ["U"] = { 62850 } }
+  pfDB["quests"]["data-turtle"][41915]["obj"] = { ["U"] = { 62850 } }
+  pfDB["quests"]["data-turtle"][41917]["start"] = { ["U"] = { 62850 } }
+  pfDB["quests"]["data-turtle"][41917]["end"] = { ["U"] = { 62986 } }
+  pfDB["quests"]["data-turtle"][41917]["obj"] = { ["U"] = { 62986 } }
+  pfDB["quests"]["data-turtle"][50318]["obj"] = { ["I"] = { 51248 }, ["U"] = { 50637 } }
+  pfDB["quests"]["data-turtle"][80290]["obj"] = { ["I"] = { 81358 }, ["U"] = { 91808 } }
+  pfDB["quests"]["data-turtle"][80291]["obj"] = { ["O"] = { 181584 }, ["U"] = { 70891 } }
+  pfDB["quests"]["data-turtle"][253]["obj"] = { ["I"] = { 2382 }, ["O"] = { 51708 } }
+end
+for _, id in ipairs({ 41908, 41909, 41949 }) do
+  pfDB.quests.repeatable[id] = true
+end
